@@ -1,0 +1,14 @@
+name: Keep Render Warm
+
+on:
+  schedule:
+    - cron: '0 */23 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        run: |
+          curl -f -s -o /dev/null -w "%{http_code}" https://prepmateai-backend-38q2.onrender.com/api/health || exit 1
